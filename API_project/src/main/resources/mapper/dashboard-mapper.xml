@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.mapper.DashboardMapper">
+
+    <!-- 채널 전체 -->
+    <select id="findAllChannels" resultType="com.example.demo.dto.ChannelDTO">
+        SELECT
+            CHANNEL_NAME         AS channelName,
+            CHANNEL_ID           AS channelId,
+            CHANNEL_SUBSCRIBERS  AS channelSubscribers,
+            TOTAL_VIEWS          AS totalViews
+        FROM YOUTUBE
+    </select>
+
+    <!-- 영상 전체 -->
+    <select id="findAllVideos" resultType="com.example.demo.dto.VideoDTO">
+        SELECT
+            VIDEO_NAME   AS videoName,
+            CHANNEL_NAME AS channelName,
+            VIDEO_VIEWS  AS videoViews
+        FROM YOUTUBE
+    </select>
+
+    <!-- 구독자 TOP 5 채널 -->
+    <select id="findTopChannels" resultType="com.example.demo.dto.ChannelDTO">
+        SELECT *
+        FROM (
+                 SELECT
+                     CHANNEL_NAME         AS channelName,
+                     CHANNEL_ID           AS channelId,
+                     CHANNEL_SUBSCRIBERS  AS channelSubscribers,
+                     TOTAL_VIEWS          AS totalViews
+                 FROM YOUTUBE
+                 ORDER BY CHANNEL_SUBSCRIBERS DESC
+             )
+        WHERE ROWNUM &lt;= 5
+    </select>
+
+    <!-- 조회수 TOP 10 영상 -->
+    <select id="findTopVideos" resultType="com.example.demo.dto.VideoDTO">
+        SELECT *
+        FROM (
+                 SELECT
+                     VIDEO_NAME   AS videoName,
+                     CHANNEL_NAME AS channelName,
+                     VIDEO_VIEWS  AS videoViews
+                 FROM YOUTUBE
+                 ORDER BY VIDEO_VIEWS DESC
+             )
+        WHERE ROWNUM &lt;= 10
+    </select>
+
+</mapper>
